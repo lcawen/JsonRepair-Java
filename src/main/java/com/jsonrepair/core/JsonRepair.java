@@ -69,6 +69,7 @@ public class JsonRepair {
             objectMapper.readTree(json);
             return true;
         } catch (JsonProcessingException e) {
+            System.out.println("Invalid JSON: " + e.getMessage() + e.toString());
             return false;
         }
     }

@@ -4,6 +4,9 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -200,9 +203,10 @@ class JsonRepairTest {
     
     @Test
     @DisplayName("Should validate valid JSON")
-    void testValidJson() {
-        String validJson = "{\"name\": \"John\", \"age\": 30}";
-        assertTrue(JsonRepair.isValidJson(validJson));
+    void testValidJson() throws JsonProcessingException {
+        String validJson = "\n```json\n\n\n{\n\n\n\"name\": \"John\", \"age\": 30}```\n\n\n";
+        System.out.println("Valid JSON: " + new ObjectMapper().writeValueAsString(validJson.trim()));
+        assertTrue(JsonRepair.isValidJson(validJson.trim()));
     }
     
     @Test
